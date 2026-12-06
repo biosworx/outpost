@@ -43,6 +43,11 @@ jobs:
           # shellcheck disable=SC2086 # word-split the package list on purpose
           scripts/ci/check-updates.sh $PACKAGES
 
+      - name: Delete merged PR branches
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: scripts/ci/cleanup-merged-branches.sh
+
   update:
     name: Update ${{ matrix.package }} to ${{ matrix.kind == 'aur' && 'AUR ' || '' }}${{ matrix.version }}
     needs: check
