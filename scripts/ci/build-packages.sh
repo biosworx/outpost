@@ -150,12 +150,23 @@ for name in "${pkgs[@]}"; do
       failed+=("$name")
     else
       new_files=("${fresh[@]}")
+      bad_name=0
       for f in "${new_files[@]}"; do
+        if [[ "$(basename "$f")" == *+* ]]; then
+          warn "${name}: built filename '$(basename "$f")' contains '+' (Backblaze B2 decodes '+' as a space in URLs; replace '+' in pkgver via override/)"
+          rm -f "$f" "${f}.sig"
+          bad_name=1
+          break
+        fi
         [[ -f "${f}.sig" ]] || die "${name}: missing signature for $(basename "$f")"
         printf '%s\n' "$f" >>"$built_list"
         ok "built $(basename "$f")"
       done
-      built+=("$name")
+      if [[ "$bad_name" -eq 1 ]]; then
+        failed+=("$name")
+      else
+        built+=("$name")
+      fi
     fi
   else
     warn "${name}: build failed"

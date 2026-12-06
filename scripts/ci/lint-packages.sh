@@ -77,6 +77,10 @@ lint_one() {
   log "${name}: $(cat "${dir}.desc")"
   [[ "$(id -u)" -ne 0 ]] || chown -R "${BUILD_USER:-builder}:" "$dir"
   (cd "$dir" && as_builder makepkg --printsrcinfo >/dev/null) || { warn "${name}: PKGBUILD does not parse"; rc=1; }
+  if (cd "$dir" && as_builder makepkg --packagelist 2>/dev/null) | grep -q '+'; then
+    warn "${name}: package filename contains '+' (Backblaze B2 decodes '+' as a space in URLs; replace '+' in pkgver via override/)"
+    rc=1
+  fi
   namcap "${dir}/PKGBUILD" || rc=1
   return "$rc"
 }
