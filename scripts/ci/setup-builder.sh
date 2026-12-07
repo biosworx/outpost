@@ -49,7 +49,9 @@ OPTIONS=("\${OPTIONS[@]/#debug/!debug}")
 COMPRESSZST=(zstd -c -T0 --ultra -22 -)
 EOF
 if command -v mold >/dev/null 2>&1; then
-  printf 'LDFLAGS="${LDFLAGS:+$LDFLAGS }-fuse-ld=mold"\n' >>/etc/makepkg.conf.d/outpost.conf
+  cat >>/etc/makepkg.conf.d/outpost.conf <<'EOF'
+LDFLAGS="${LDFLAGS:+$LDFLAGS }-fuse-ld=mold"
+EOF
 fi
 group_end
 
