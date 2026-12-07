@@ -48,6 +48,9 @@ OPTIONS=("\${OPTIONS[@]/#debug/!debug}")
 # to build, decompression is unaffected.
 COMPRESSZST=(zstd -c -T0 --ultra -22 -)
 EOF
+if command -v mold >/dev/null 2>&1; then
+  printf 'LDFLAGS="${LDFLAGS:+$LDFLAGS }-fuse-ld=mold"\n' >>/etc/makepkg.conf.d/outpost.conf
+fi
 group_end
 
 if [[ "${SKIP_PACMAN:-0}" == "1" ]]; then

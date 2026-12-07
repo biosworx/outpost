@@ -9,8 +9,9 @@ FROM archlinux:base-devel
 # deleted again, as in the official image, so it is never published:
 # setup-builder.sh and setup-gpg.sh run pacman-key --init to make their own
 # before signing keys locally.
-RUN pacman-key --init \
- && pacman -Syu --noconfirm --needed git rclone jq github-cli pacman-contrib namcap \
+RUN sed -i 's/^#*\s*ParallelDownloads\s*=.*/ParallelDownloads = 10/' /etc/pacman.conf \
+ && pacman-key --init \
+ && pacman -Syu --noconfirm --needed git rclone jq github-cli pacman-contrib namcap mold \
  && useradd --create-home --shell /bin/bash builder \
  && printf 'builder ALL=(ALL) NOPASSWD: ALL\n' > /etc/sudoers.d/90-builder \
  && chmod 0440 /etc/sudoers.d/90-builder \
