@@ -6,7 +6,7 @@
 
 pkgname=tokentracker-bin
 _pkgname=tokentracker
-pkgver=1.5.59
+pkgver=1.5.62
 pkgrel=1
 pkgdesc="Local-first AI coding token usage and cost tracker with a dashboard and tray app (upstream binary)"
 arch=('x86_64')
@@ -23,7 +23,7 @@ options=('!strip' '!debug')
 source=("${pkgname}-${pkgver}.deb::${url}/releases/download/v${pkgver}/TokenTracker-linux-x86_64.deb"
         "${pkgname}-${pkgver}-LICENSE::https://raw.githubusercontent.com/xiufengsun/TokenTracker/v${pkgver}/LICENSE")
 noextract=("${pkgname}-${pkgver}.deb")
-sha256sums=('d2dcc1ca0dc9defa3995021fee6e5e517796452096335768ab33e057ab2b6bf9'
+sha256sums=('e0a4d55996d285a203ff62186d1859d8b7b0fcc48658da9a3b562d5daa39016c'
             '68ac17897749fe5e75b07e386f3842c0da65599dd0a8f562a7cc7b49df098065')
 
 prepare() {
